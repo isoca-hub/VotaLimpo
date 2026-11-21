@@ -1,0 +1,1400 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+:root {
+  --azul: #e87524;
+  --azul-escuro: #a9470c;
+  --azul-claro: #fff1e5;
+  --verde: #e87524;
+  --verde-escuro: #a9470c;
+  --vermelho: #d94b52;
+  --fundo: #f8f6f3;
+  --branco: #ffffff;
+  --texto: #382c25;
+  --cinza: #786c64;
+  --borda: #eaded4;
+  --sombra: 0 8px 28px rgba(100, 55, 20, 0.08);
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}
+
+header {
+  background: var(--branco);
+  border-top: 5px solid var(--azul);
+  border-bottom: 1px solid var(--borda);
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.04);
+}
+
+.logo h1 {
+  color: var(--azul);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo p {
+  font-size: 12px;
+  color: var(--cinza);
+  font-weight: 500;
+}
+
+nav {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  color: var(--azul);
+}
+
+section {
+  padding: 85px 8%;
+}
+
+section h2 {
+  font-size: clamp(27px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  color: var(--azul-escuro);
+  margin-bottom: 16px;
+}
+
+section > p {
+  max-width: 750px;
+  color: var(--cinza);
+  margin-bottom: 32px;
+}
+
+.inicio {
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 25%,
+      rgba(255,255,255,0.12), transparent 35%),
+    linear-gradient(120deg,
+      var(--azul-escuro),
+      var(--azul) 70%,
+      #2878c9);
+  position: relative;
+  overflow: hidden;
+}
+
+.inicio::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 65px solid rgba(255,255,255,0.05);
+  border-radius: 50%;
+  right: -100px;
+  bottom: -180px;
+  pointer-events: none;
+}
+
+.apresentacao {
+  max-width: 750px;
+  position: relative;
+  z-index: 1;
+}
+
+.inicio h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  color: white;
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+}
+
+.inicio p {
+  color: #e3edff;
+  font-size: 17px;
+  max-width: 610px;
+  margin-bottom: 35px;
+}
+
+.botao {
+  display: inline-block;
+  background: var(--branco);
+  color: var(--azul-escuro);
+  padding: 15px 28px;
+  border-radius: 9px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  transition: 0.25s;
+}
+
+.botao:hover {
+  background: #e9f4ff;
+  transform: translateY(-3px);
+}
+
+.candidatos {
+  background: var(--fundo);
+}
+
+.pesquisa {
+  background: var(--branco);
+  padding: 28px;
+  border-radius: 15px;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borda);
+  display: flex;
+  align-items: end;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.pesquisa label {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pesquisa input {
+  flex: 1;
+  min-width: 180px;
+  padding: 14px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fafcff;
+  color: var(--texto);
+}
+
+.pesquisa button,
+.card-candidato button,
+.contato button {
+  background: var(--azul);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 24px;
+  font-weight: 700;
+}
+
+.pesquisa button:hover,
+.card-candidato button:hover,
+.contato button:hover {
+  background: var(--azul-escuro);
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid var(--borda);
+  margin-bottom: 45px;
+}
+
+.filtros label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--azul-escuro);
+}
+
+.filtros label:nth-of-type(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.filtros label:nth-of-type(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.filtros label:nth-of-type(3) {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.filtros select {
+  padding: 13px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fafcff;
+  color: var(--texto);
+  width: 100%;
+  min-width: 0;
+}
+
+#estado {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+#cidade {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+#cargo {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.lista-candidatos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.lista-candidatos h3 {
+  grid-column: 1 / -1;
+  font-size: 23px;
+  color: var(--azul-escuro);
+  margin-bottom: 5px;
+}
+
+.card-candidato {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: white;
+  padding: 25px;
+  border: 1px solid var(--borda);
+  border-radius: 15px;
+  box-shadow: var(--sombra);
+  transition: 0.3s;
+  min-width: 0;
+}
+
+.card-candidato:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgba(20,48,85,0.12);
+  border-color: #b5cde9;
+}
+
+.card-candidato img {
+  width: 125px;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--azul-claro);
+  flex-shrink: 0;
+}
+
+.informacoes {
+  min-width: 0;
+}
+
+.informacoes h4 {
+  color: var(--azul-escuro);
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.informacoes p {
+  font-size: 13px;
+  color: var(--cinza);
+  margin-bottom: 5px;
+}
+
+.informacoes strong {
+  color: var(--texto);
+}
+
+.card-candidato button {
+  margin-top: 15px;
+  padding: 11px 18px;
+  font-size: 13px;
+}
+
+#mensagem-busca {
+  margin-top: 20px;
+}
+
+.propostas {
+  background: var(--branco);
+}
+
+.detalhes-candidato {
+  background: var(--azul-claro);
+  border: 1px solid #d1e2fb;
+  border-left: 5px solid var(--azul);
+  padding: 32px;
+  border-radius: 12px;
+}
+
+.detalhes-candidato h3 {
+  color: var(--azul-escuro);
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.detalhes-candidato p {
+  color: var(--cinza);
+}
+
+.sobre {
+  background: #edf7f3;
+  position: relative;
+}
+
+.sobre h2 {
+  color: var(--verde-escuro);
+}
+
+.sobre h2::before {
+  content: "●";
+  color: var(--verde);
+  font-size: 18px;
+  margin-right: 12px;
+}
+
+.sobre p {
+  max-width: 850px;
+  color: #385b50;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.contato {
+  background: var(--fundo);
+}
+
+.contato form {
+  max-width: 680px;
+  background: white;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--borda);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contato label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--azul-escuro);
+}
+
+.contato input,
+.contato textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fafcff;
+  color: var(--texto);
+  margin-bottom: 12px;
+}
+
+.contato textarea {
+  resize: vertical;
+}
+
+.contato button {
+  align-self: flex-start;
+  padding: 14px 35px;
+}
+
+footer {
+  background: var(--azul-escuro);
+  color: #dce8fa;
+  padding: 55px 8%;
+  border-top: 5px solid var(--verde);
+}
+
+footer h3 {
+  font-size: 24px;
+  color: white;
+  margin-bottom: 15px;
+}
+
+footer p {
+  font-size: 13px;
+  margin-bottom: 12px;
+  max-width: 650px;
+}
+
+footer p:last-child {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apresentacao {
+  animation: aparecer 0.8s ease both;
+}
+
+@media (max-width: 900px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .lista-candidatos {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    position: relative;
+    padding: 20px;
+  }
+
+  nav {
+    gap: 14px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .inicio {
+    min-height: 420px;
+  }
+
+  .inicio h2 {
+    letter-spacing: -1px;
+  }
+
+  .inicio p {
+    font-size: 15px;
+  }
+
+  .pesquisa {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pesquisa input {
+    width: 100%;
+    min-width: 0;
+    flex: auto;
+  }
+
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros label,
+  .filtros select,
+  #estado,
+  #cidade,
+  #cargo {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .filtros label:nth-of-type(1) {
+    grid-row: 1;
+  }
+
+  #estado {
+    grid-row: 2;
+  }
+
+  .filtros label:nth-of-type(2) {
+    grid-row: 3;
+  }
+
+  #cidade {
+    grid-row: 4;
+  }
+
+  .filtros label:nth-of-type(3) {
+    grid-row: 5;
+  }
+
+  #cargo {
+    grid-row: 6;
+  }
+
+  .card-candidato {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card-candidato img {
+    width: 100%;
+    height: 190px;
+  }
+
+  .contato form {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.inicio {
+  background: linear-gradient(
+    120deg,
+    #8c3909,
+    #e87524 70%,
+    #f5a65b
+  );
+}
+
+.sobre {
+  background: #fff3e8;
+}
+
+.sobre p {
+  color: #78503a;
+}
+
+.detalhes-candidato {
+  border-color: #f2d7bf;
+  border-left-color: #e87524;
+}
+
+.card-candidato:hover {
+  border-color: #efb98d;
+  box-shadow: 0 14px 35px rgba(140, 57, 9, 0.12);
+}
+
+.lista-propostas {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.lista-propostas li {
+  background: #fff8f2;
+  border: 1px solid #f1dfce;
+  border-left: 4px solid #e87524;
+  padding: 18px;
+  border-radius: 10px;
+  color: #55483f;
+  line-height: 1.7;
+  transition: 0.2s ease;
+}
+
+.lista-propostas li:hover {
+  background: #fff0e1;
+  transform: translateX(3px);
+}
+
+:root {
+  --azul: #e87524;
+  --azul-escuro: #a9470c;
+  --azul-claro: #fff1e5;
+
+  --verde: #78a66a;
+  --verde-escuro: #245c3b;
+
+  --vermelho: #d94b52;
+  --fundo: #faf8f4;
+  --branco: #ffffff;
+  --texto: #382c25;
+  --cinza: #786c64;
+  --borda: #eaded4;
+
+  --sombra: 0 8px 28px rgba(100, 55, 20, 0.08);
+}
+
+header {
+  background: #ffffff;
+  border-top: 5px solid #e87524;
+  border-bottom: 2px solid #dce8d8;
+}
+
+.logo h1 {
+  color: #e87524;
+}
+
+.logo p {
+  color: #56765a;
+}
+
+nav a {
+  color: #382c25;
+}
+
+nav a:hover {
+  color: #e87524;
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-imagem {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.logo-texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.logo-texto h1 {
+  margin: 0;
+  color: #e87524;
+}
+
+.logo-texto p {
+  margin: 4px 0 0;
+}
+
+.inicio {
+  background:
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(255, 255, 255, 0.13),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #8c3909 0%,
+      #c95d16 40%,
+      #e87524 75%,
+      #f5a65b 100%
+    );
+}
+
+.inicio h2 {
+  color: #ffffff;
+}
+
+.inicio p {
+  color: #fff3e8;
+}
+
+.inicio .botao {
+  background: #ffffff;
+  color: #a9470c;
+  border-bottom: 3px solid #78a66a;
+}
+
+.inicio .botao:hover {
+  background: #fff1e5;
+}
+
+section h2 {
+  color: #a9470c;
+}
+
+.candidatos {
+  background: #faf8f4;
+}
+
+.pesquisa {
+  background: #ffffff;
+  border: 1px solid #eaded4;
+  border-top: 4px solid #e87524;
+}
+
+.pesquisa input {
+  background: #fffdf9;
+  border-color: #eaded4;
+}
+
+.pesquisa button {
+  background: #e87524;
+  color: #ffffff;
+}
+
+.pesquisa button:hover {
+  background: #a9470c;
+}
+
+.filtros {
+  background: #ffffff;
+  border: 1px solid #dce8d8;
+}
+
+.filtros label {
+  color: #a9470c;
+}
+
+.filtros select {
+  background: #fffdf9;
+  border-color: #dce8d8;
+}
+
+.filtros select:focus {
+  border-color: #78a66a;
+}
+
+.lista-candidatos h3 {
+  color: #a9470c;
+}
+
+.card-candidato {
+  background: #ffffff;
+  border: 1px solid #eaded4;
+  border-bottom: 3px solid #e87524;
+}
+
+.card-candidato:hover {
+  border-color: #78a66a;
+  box-shadow:
+    0 14px 35px rgba(36, 92, 59, 0.12);
+}
+
+.card-candidato img {
+  background: #fff1e5;
+}
+
+.informacoes h4 {
+  color: #a9470c;
+}
+
+.card-candidato button {
+  background: #e87524;
+  color: #ffffff;
+}
+
+.card-candidato button:hover {
+  background: #a9470c;
+}
+
+.propostas {
+  background: #ffffff;
+}
+
+.detalhes-candidato {
+  background: #fff1e5;
+  border: 1px solid #f2d7bf;
+  border-left: 5px solid #e87524;
+}
+
+.detalhes-candidato h3 {
+  color: #a9470c;
+}
+
+.lista-propostas {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.lista-propostas li {
+  background: #fff8f2;
+  border: 1px solid #f1dfce;
+  border-left: 4px solid #e87524;
+  padding: 18px;
+  border-radius: 10px;
+  color: #55483f;
+  line-height: 1.7;
+  transition: 0.2s ease;
+}
+
+.lista-propostas li:hover {
+  background: #f5f9f2;
+  border-left-color: #78a66a;
+  transform: translateX(3px);
+}
+
+.sobre {
+  background: #edf5e9;
+  border-top: 4px solid #e87524;
+}
+
+.sobre h2 {
+  color: #245c3b;
+}
+
+.sobre h2::before {
+  content: "●";
+  color: #e87524;
+}
+
+.sobre p {
+  color: #385b50;
+}
+
+.contato {
+  background: #faf8f4;
+}
+
+.contato form {
+  background: #ffffff;
+  border: 1px solid #dce8d8;
+  border-top: 4px solid #e87524;
+}
+
+.contato label {
+  color: #a9470c;
+}
+
+.contato input,
+.contato textarea {
+  background: #fffdf9;
+  border-color: #dce8d8;
+}
+
+.contato button {
+  background: #e87524;
+  color: #ffffff;
+}
+
+.contato button:hover {
+  background: #a9470c;
+}
+
+footer {
+  background: #8c3909;
+  color: #fff1e5;
+  border-top: 5px solid #78a66a;
+}
+
+footer h3 {
+  color: #ffffff;
+}
+
+footer p {
+  color: #fff1e5;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #245c3b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  header .logo {
+    justify-content: center;
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-imagem {
+    width: 48px;
+    height: 48px;
+  }
+
+  header .logo {
+    gap: 10px;
+  }
+
+  .logo-texto h1 {
+    font-size: 21px;
+  }
+
+  .logo-texto p {
+    font-size: 11px;
+  }
+}
+
+header {
+  border-top: 5px solid #e87524;
+  border-bottom: 3px solid #78a66a;
+  background: #f8fbf6;
+}
+
+.logo h1 {
+  color: #e87524;
+}
+
+.logo p {
+  color: #245c3b;
+}
+
+nav a {
+  color: #245c3b;
+}
+
+nav a:hover {
+  color: #e87524;
+}
+
+.inicio {
+  background:
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(120, 166, 106, 0.3),
+      transparent 35%
+    ),
+    linear-gradient(
+      115deg,
+      #8c3909 0%,
+      #c95d16 35%,
+      #e87524 70%,
+      #78a66a 100%
+    );
+}
+
+.inicio .botao {
+  background: #ffffff;
+  color: #a9470c;
+  border-bottom: 4px solid #245c3b;
+}
+
+.inicio .botao:hover {
+  background: #edf5e9;
+}
+
+.candidatos {
+  background: #f4f8f1;
+}
+
+.candidatos h2 {
+  color: #a9470c;
+}
+
+.pesquisa {
+  border-top: 4px solid #e87524;
+  border-bottom: 3px solid #78a66a;
+}
+
+.pesquisa input:focus {
+  border-color: #78a66a;
+}
+
+.filtros {
+  background: #f8fbf6;
+  border: 1px solid #bdd5b6;
+}
+
+.filtros label {
+  color: #245c3b;
+}
+
+.filtros select {
+  border-color: #bdd5b6;
+  background: #ffffff;
+}
+
+.card-candidato {
+  border: 1px solid #d4e4cf;
+  border-bottom: 4px solid #e87524;
+  background: #ffffff;
+}
+
+.card-candidato:hover {
+  border-color: #78a66a;
+  box-shadow: 0 14px 35px
+    rgba(36, 92, 59, 0.14);
+}
+
+.informacoes h4 {
+  color: #a9470c;
+}
+
+.informacoes strong {
+  color: #245c3b;
+}
+
+.card-candidato button {
+  background: #e87524;
+}
+
+.card-candidato button:hover {
+  background: #245c3b;
+}
+
+.propostas {
+  background: #ffffff;
+}
+
+.detalhes-candidato {
+  background: #f7faf4;
+  border: 1px solid #bdd5b6;
+  border-left: 5px solid #e87524;
+}
+
+.detalhes-candidato h3 {
+  color: #245c3b;
+}
+
+.lista-propostas li {
+  background: #fffaf5;
+  border: 1px solid #e2e8d8;
+  border-left: 4px solid #e87524;
+}
+
+.lista-propostas li:hover {
+  background: #edf5e9;
+  border-left-color: #245c3b;
+}
+
+.sobre {
+  background: #e5f1df;
+  border-top: 5px solid #e87524;
+  border-bottom: 3px solid #78a66a;
+}
+
+.sobre h2 {
+  color: #245c3b;
+}
+
+.sobre h2::before {
+  color: #e87524;
+}
+
+.sobre p {
+  color: #345642;
+}
+
+.contato {
+  background: #f4f8f1;
+}
+
+.contato form {
+  border: 1px solid #bdd5b6;
+  border-top: 4px solid #e87524;
+}
+
+.contato label {
+  color: #245c3b;
+}
+
+.contato input,
+.contato textarea {
+  border-color: #bdd5b6;
+  background: #ffffff;
+}
+
+.contato button {
+  background: #e87524;
+}
+
+.contato button:hover {
+  background: #245c3b;
+}
+
+footer {
+  background: #245c3b;
+  color: #f1f7ed;
+  border-top: 6px solid #e87524;
+}
+
+footer h3 {
+  color: #ffffff;
+}
+
+footer p {
+  color: #e3efe0;
+}
+
+.logo-imagem {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .logo-imagem {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+header .logo-imagem {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  transform: none;
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  header .logo-imagem {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+header.header-escondido {
+  transform: translateY(-100%);
+}
+
+@media (max-width: 600px) {
+  header {
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header {
+    transition: none;
+  }
+}
+
+header {
+  background: #f0f7ec;
+  border-bottom: 4px solid #78a66a;
+}
+
+nav a {
+  color: #245c3b;
+}
+
+nav a:hover {
+  color: #e87524;
+}
+
+.inicio {
+  background:
+    linear-gradient(
+      115deg,
+      #a9470c 0%,
+      #e87524 48%,
+      #e89536 72%,
+      #568b50 100%
+    );
+}
+
+.candidatos {
+  background: #eaf3e6;
+}
+
+.candidatos h2 {
+  color: #245c3b;
+}
+
+.pesquisa {
+  background: #ffffff;
+  border-top: 5px solid #e87524;
+  border-bottom: 4px solid #78a66a;
+}
+
+.pesquisa label {
+  color: #245c3b;
+}
+
+.filtros {
+  background: #f0f7ec;
+  border: 2px solid #a9cba1;
+}
+
+.filtros label {
+  color: #245c3b;
+}
+
+.filtros select {
+  background: #ffffff;
+  border: 1px solid #a9cba1;
+}
+
+.lista-candidatos h3 {
+  color: #245c3b;
+}
+
+.card-candidato {
+  background: #ffffff;
+  border: 1px solid #c5dfbe;
+  border-bottom: 4px solid #e87524;
+}
+
+.card-candidato:hover {
+  background: #f5faf2;
+  border-color: #78a66a;
+  box-shadow:
+    0 14px 35px rgba(36, 92, 59, 0.15);
+}
+
+.informacoes h4 {
+  color: #245c3b;
+}
+
+.informacoes strong {
+  color: #245c3b;
+}
+
+.pesquisa button,
+.card-candidato button,
+.contato button {
+  background: #e87524;
+  color: #ffffff;
+}
+
+.pesquisa button:hover,
+.card-candidato button:hover,
+.contato button:hover {
+  background: #a9470c;
+}
+
+.propostas {
+  background: #f8fbf6;
+}
+
+.propostas h2 {
+  color: #245c3b;
+}
+
+.detalhes-candidato {
+  background: #eaf3e6;
+  border: 1px solid #a9cba1;
+  border-left: 6px solid #e87524;
+}
+
+.detalhes-candidato h3 {
+  color: #245c3b;
+}
+
+.lista-propostas li {
+  background: #ffffff;
+  border: 1px solid #c5dfbe;
+  border-left: 4px solid #e87524;
+}
+
+.lista-propostas li:hover {
+  background: #f0f7ec;
+  border-left-color: #245c3b;
+}
+
+.sobre {
+  background: #dcebd5;
+  border-top: 5px solid #e87524;
+  border-bottom: 4px solid #78a66a;
+}
+
+.sobre h2 {
+  color: #245c3b;
+}
+
+.sobre p {
+  color: #345642;
+}
+
+.contato {
+  background: #eaf3e6;
+}
+
+.contato h2 {
+  color: #245c3b;
+}
+
+.contato form {
+  background: #ffffff;
+  border: 2px solid #a9cba1;
+  border-top: 5px solid #e87524;
+}
+
+.contato label {
+  color: #245c3b;
+}
+
+footer {
+  background: #245c3b;
+  border-top: 6px solid #e87524;
+}
+
+footer h3 {
+  color: #ffffff;
+}
+
+footer p {
+  color: #e3efe0;
+}

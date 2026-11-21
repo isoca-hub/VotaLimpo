@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Vota Limpo</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <header>
+  <div class="logo">
+
+    <img
+      src="https://raw.githubusercontent.com/isoca-hub/voto-consciente/main/VOTALIMPO.png"
+      alt="Logo VotaLimpo"
+      class="logo-imagem"
+    >
+
+    <div class="logo-texto">
+      <h1>VOTA LIMPO</h1>
+      <p>Informação que transforma.</p>
+    </div>
+
+  </div>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#candidatos">Candidatos</a>
+    <a href="#sobre">Sobre o projeto</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+
+  <section id="inicio" class="inicio">
+    <div class="apresentacao">
+
+      <h2>Seu voto começa com informação.</h2>
+
+      <p>
+        Conheça os candidatos, seus números,
+        partidos e propostas em um só lugar.
+        Mais informação, menos papel nas ruas.
+      </p>
+
+      <a href="#candidatos" class="botao">
+        Conhecer candidatos
+      </a>
+
+    </div>
+  </section>
+
+  <section id="candidatos" class="candidatos">
+
+    <h2>Encontre seu candidato</h2>
+
+    <p>
+      Pesquise pelo nome, número ou partido
+      e conheça suas propostas.
+    </p>
+
+    <div class="pesquisa">
+
+      <label for="buscar">
+        Pesquisar candidato
+      </label>
+
+      <input
+        type="search"
+        id="buscar"
+        placeholder="Digite o nome ou número"
+      >
+
+      <button type="button" id="botao-buscar">
+        Pesquisar
+      </button>
+
+    </div>
+
+    <div class="filtros">
+
+      <label for="estado">Estado</label>
+
+      <select id="estado">
+        <option value="">
+          Selecione o estado
+        </option>
+        <option value="MA">
+          Maranhão
+        </option>
+      </select>
+
+      <label for="cidade">Município</label>
+
+      <select id="cidade">
+        <option value="">
+          Selecione o município
+        </option>
+        <option value="sao-luis">
+          São Luís
+        </option>
+      </select>
+
+      <label for="cargo">Cargo</label>
+
+      <select id="cargo">
+        <option value="">
+          Todos os cargos
+        </option>
+        <option value="presidente">
+          Presidente
+        </option>
+        <option value="governador">
+          Governador
+        </option>
+        <option value="senador">
+          Senador
+        </option>
+        <option value="deputado-federal">
+          Deputado Federal
+        </option>
+        <option value="deputado-estadual">
+          Deputado Estadual
+        </option>
+        <option value="prefeito">
+          Prefeito
+        </option>
+        <option value="vereador">
+          Vereador
+        </option>
+      </select>
+
+    </div>
+
+    <div class="lista-candidatos">
+
+      <h3>Candidatos disponíveis</h3>
+
+      <article class="card-candidato">
+
+        <img
+          src="https://placehold.co/150x150?text=Foto"
+          alt="Espaço para foto do candidato"
+        >
+
+        <div class="informacoes">
+
+          <h4>Nome do Candidato</h4>
+
+          <p>
+            <strong>Número:</strong> 00000
+          </p>
+
+          <p>
+            <strong>Partido:</strong> Exemplo
+          </p>
+
+          <p>
+            <strong>Cargo:</strong> Vereador
+          </p>
+
+          <button type="button">
+            Ver propostas
+          </button>
+
+        </div>
+      </article>
+
+      <article class="card-candidato">
+
+        <img
+          src="https://placehold.co/150x150?text=Foto"
+          alt="Espaço para foto da candidata"
+        >
+
+        <div class="informacoes">
+
+          <h4>Nome da Candidata</h4>
+
+          <p>
+            <strong>Número:</strong> 00000
+          </p>
+
+          <p>
+            <strong>Partido:</strong> Exemplo
+          </p>
+
+          <p>
+            <strong>Cargo:</strong> Vereadora
+          </p>
+
+          <button type="button">
+            Ver propostas
+          </button>
+
+        </div>
+      </article>
+
+    </div>
+
+    <p
+      id="mensagem-busca"
+      aria-live="polite"
+    ></p>
+
+  </section>
+
+  <section id="propostas" class="propostas">
+
+    <h2>Conheça as propostas</h2>
+
+    <p>
+      Aqui você poderá consultar os planos
+      e propostas apresentados pelos candidatos.
+    </p>
+
+    <div class="detalhes-candidato">
+
+      <h3>
+        Propostas do candidato selecionado
+      </h3>
+
+      <p>
+        Selecione um candidato para visualizar
+        suas informações e propostas.
+      </p>
+
+      <div id="conteudo-propostas"></div>
+
+    </div>
+
+  </section>
+
+  <section id="sobre" class="sobre">
+
+    <h2>Por que criamos este projeto?</h2>
+
+    <p>
+      Durante os períodos eleitorais, milhares
+      de materiais de campanha são distribuídos
+      nas cidades, como santinhos, panfletos
+      e cartazes.
+    </p>
+
+    <p>
+      Muitos desses materiais acabam descartados
+      incorretamente, contribuindo para a
+      poluição das ruas e do meio ambiente.
+    </p>
+
+    <p>
+      Nosso objetivo é oferecer uma alternativa
+      digital para a divulgação de informações
+      eleitorais, incentivando o acesso
+      consciente às propostas dos candidatos
+      e reduzindo a necessidade de materiais
+      impressos.
+    </p>
+
+  </section>
+
+  <section id="contato" class="contato">
+
+    <h2>Entre em contato</h2>
+
+    <p>
+      Tem alguma dúvida ou sugestão?
+      Entre em contato com nossa equipe.
+    </p>
+
+    <form id="formulario-contato">
+
+      <label for="nome">
+        Seu nome
+      </label>
+
+      <input
+        type="text"
+        id="nome"
+        name="nome"
+        placeholder="Digite seu nome"
+        required
+      >
+
+      <label for="email">
+        Seu e-mail
+      </label>
+
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Digite seu e-mail"
+        required
+      >
+
+      <label for="mensagem">
+        Mensagem
+      </label>
+
+      <textarea
+        id="mensagem"
+        name="mensagem"
+        placeholder="Escreva sua mensagem"
+        rows="5"
+        required
+      ></textarea>
+
+      <button type="submit">
+        Enviar mensagem
+      </button>
+
+    </form>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <h3>Voto Consciente</h3>
+
+  <p>
+    Informação acessível.
+    Eleições mais sustentáveis.
+  </p>
+
+  <p>
+    Projeto acadêmico de conscientização
+    ambiental e informação eleitoral.
+  </p>
+
+  <p>
+    Plataforma independente, sem vínculo
+    com partidos ou candidatos.
+  </p>
+
+  <p>
+    © 2026 - Todos os direitos reservados.
+  </p>
+
+</footer>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
