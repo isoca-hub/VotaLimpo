@@ -1470,3 +1470,47 @@ footer p {
     padding: 18px;
   }
 }
+
+.aviso-academico {
+  display: block;
+  position: static;
+  width: 84%;
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 24px;
+  background: #fff1e5;
+  border: 1px solid #f2c49f;
+  border-left: 5px solid #e87524;
+  border-radius: 12px;
+  color: #70421d;
+  font-size: 14px;
+  line-height: 1.7;
+  box-sizing: border-box;
+}
+
+.aviso-academico h3 {
+  color: #a9470c;
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.aviso-academico p {
+  color: #70421d;
+  margin: 8px 0;
+}
+
+.aviso-academico a {
+  color: #a9470c;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .aviso-academico {
+    width: calc(100% - 30px);
+    margin: 20px auto;
+    padding: 18px;
+    font-size: 13px;
+  }
+}
