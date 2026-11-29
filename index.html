@@ -1,17 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>Vota Limpo</title>
-    <link rel="stylesheet" href="./style.css">
-
-  </head>
-    
-  <body>
-  <header>
+<header>
   <div class="logo">
-
     <img
       src="https://raw.githubusercontent.com/isoca-hub/voto-consciente/main/VOTALIMPO.png"
       alt="Logo VotaLimpo"
@@ -22,7 +10,6 @@
       <h1>VOTA LIMPO</h1>
       <p>Informação que transforma.</p>
     </div>
-
   </div>
 
   <nav>
@@ -85,126 +72,37 @@
       <label for="estado">Estado</label>
 
       <select id="estado">
-        <option value="">
-          Selecione o estado
-        </option>
-        <option value="MA">
-          Maranhão
-        </option>
+        <option value="">Selecione o estado</option>
+        <option value="MA">Maranhão</option>
       </select>
 
       <label for="cidade">Município</label>
 
       <select id="cidade">
-        <option value="">
-          Selecione o município
-        </option>
-        <option value="sao-luis">
-          São Luís
-        </option>
+        <option value="">Selecione o município</option>
+        <option value="sao-luis">São Luís</option>
       </select>
 
       <label for="cargo">Cargo</label>
 
       <select id="cargo">
-        <option value="">
-          Todos os cargos
-        </option>
-        <option value="presidente">
-          Presidente
-        </option>
-        <option value="governador">
-          Governador
-        </option>
-        <option value="senador">
-          Senador
-        </option>
-        <option value="deputado-federal">
-          Deputado Federal
-        </option>
-        <option value="deputado-estadual">
-          Deputado Estadual
-        </option>
-        <option value="prefeito">
-          Prefeito
-        </option>
-        <option value="vereador">
-          Vereador
-        </option>
+        <option value="">Todos os cargos</option>
+        <option value="presidente">Presidente</option>
+        <option value="governador">Governador</option>
+        <option value="senador">Senador</option>
+        <option value="deputado-federal">Deputado Federal</option>
+        <option value="deputado-estadual">Deputado Estadual</option>
+        <option value="prefeito">Prefeito</option>
+        <option value="vereador">Vereador</option>
       </select>
 
     </div>
 
     <div class="lista-candidatos">
-
       <h3>Candidatos disponíveis</h3>
-
-      <article class="card-candidato">
-
-        <img
-          src="https://placehold.co/150x150?text=Foto"
-          alt="Espaço para foto do candidato"
-        >
-
-        <div class="informacoes">
-
-          <h4>Nome do Candidato</h4>
-
-          <p>
-            <strong>Número:</strong> 00000
-          </p>
-
-          <p>
-            <strong>Partido:</strong> Exemplo
-          </p>
-
-          <p>
-            <strong>Cargo:</strong> Vereador
-          </p>
-
-          <button type="button">
-            Ver propostas
-          </button>
-
-        </div>
-      </article>
-
-      <article class="card-candidato">
-
-        <img
-          src="https://placehold.co/150x150?text=Foto"
-          alt="Espaço para foto da candidata"
-        >
-
-        <div class="informacoes">
-
-          <h4>Nome da Candidata</h4>
-
-          <p>
-            <strong>Número:</strong> 00000
-          </p>
-
-          <p>
-            <strong>Partido:</strong> Exemplo
-          </p>
-
-          <p>
-            <strong>Cargo:</strong> Vereadora
-          </p>
-
-          <button type="button">
-            Ver propostas
-          </button>
-
-        </div>
-      </article>
-
     </div>
 
-    <p
-      id="mensagem-busca"
-      aria-live="polite"
-    ></p>
+    <p id="mensagem-busca" aria-live="polite"></p>
 
   </section>
 
@@ -219,9 +117,7 @@
 
     <div class="detalhes-candidato">
 
-      <h3>
-        Propostas do candidato selecionado
-      </h3>
+      <h3>Propostas do candidato selecionado</h3>
 
       <p>
         Selecione um candidato para visualizar
@@ -271,11 +167,13 @@
       Entre em contato com nossa equipe.
     </p>
 
-    <form id="formulario-contato">
+    <form
+      id="formulario-contato"
+      action="https://formspree.io/f/mwlojapq"
+      method="POST"
+    >
 
-      <label for="nome">
-        Seu nome
-      </label>
+      <label for="nome">Seu nome</label>
 
       <input
         type="text"
@@ -285,9 +183,7 @@
         required
       >
 
-      <label for="email">
-        Seu e-mail
-      </label>
+      <label for="email">Seu e-mail</label>
 
       <input
         type="email"
@@ -297,13 +193,11 @@
         required
       >
 
-      <label for="mensagem">
-        Mensagem
-      </label>
+      <label for="mensagem">Mensagem</label>
 
       <textarea
         id="mensagem"
-        name="mensagem"
+        name="message"
         placeholder="Escreva sua mensagem"
         rows="5"
         required
@@ -312,6 +206,8 @@
       <button type="submit">
         Enviar mensagem
       </button>
+
+      <p id="status-formulario" role="status"></p>
 
     </form>
 
@@ -343,8 +239,3 @@
   </p>
 
 </footer>
-    <script  src="./script.js"></script>
-
-  </body>
-  
-</html>
