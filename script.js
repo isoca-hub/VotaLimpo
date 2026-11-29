@@ -1,3 +1,4 @@
+
 const fonteTSE =
   "https://divulgacandcontas.tse.jus.br/divulga/#/";
 
@@ -15,6 +16,7 @@ const arquivoDeputados =
 
 const pastaFotosDeputados =
   github + "fotos-deputados/";
+
 
 const candidatos = [
   {
@@ -555,6 +557,7 @@ function mostrarPropostas(candidato) {
 
   let conteudo = "";
 
+  // GOVERNADORES
   if (candidato.cargo === "governador") {
     dadosExtras = `
       <p>
@@ -601,6 +604,7 @@ function mostrarPropostas(candidato) {
     `;
   }
 
+  // SENADORES
   else if (candidato.cargo === "senador") {
     dadosExtras = `
       <p>
@@ -626,6 +630,7 @@ function mostrarPropostas(candidato) {
     `;
   }
 
+  // DEPUTADOS FEDERAIS
   else if (candidato.cargo === "deputado-federal") {
     conteudo = `
       <h3>Informações oficiais</h3>
@@ -649,6 +654,7 @@ function mostrarPropostas(candidato) {
     `;
   }
 
+  // OUTROS CARGOS
   else {
     conteudo = `
       <h3>Informações da candidatura</h3>
@@ -882,6 +888,7 @@ async function carregarDeputadosFederais() {
 
       if (jaExiste) return;
 
+      // FOTO DA PASTA fotos-deputados
       const foto =
         pastaFotosDeputados +
         identificador +
@@ -970,93 +977,15 @@ const formulario = document.getElementById(
 );
 
 if (formulario) {
-  formulario.action =
-    "https://formspree.io/f/mwlojapq";
-
-  formulario.method = "POST";
-
-  let statusFormulario = document.getElementById(
-    "status-formulario"
-  );
-
-  if (!statusFormulario) {
-    statusFormulario = document.createElement("p");
-
-    statusFormulario.id = "status-formulario";
-
-    statusFormulario.setAttribute("role", "status");
-
-    formulario.appendChild(statusFormulario);
-  }
-
-  statusFormulario.style.marginTop = "15px";
-  statusFormulario.style.fontWeight = "bold";
-  statusFormulario.style.textAlign = "center";
-
-  const campoMensagem = formulario.querySelector(
-    "textarea"
-  );
-
-  if (campoMensagem) {
-    campoMensagem.name = "message";
-  }
-
   formulario.addEventListener(
     "submit",
-    async evento => {
+    evento => {
       evento.preventDefault();
 
-      const botao = formulario.querySelector(
-        'button[type="submit"]'
+      alert(
+        "O formulário de contato ainda não está " +
+        "conectado a um serviço de envio."
       );
-
-      if (botao.disabled) return;
-
-      const dados = new FormData(formulario);
-
-      botao.disabled = true;
-      botao.textContent = "Enviando...";
-
-      statusFormulario.textContent = "";
-
-      try {
-        const resposta = await fetch(
-          formulario.action,
-          {
-            method: "POST",
-            body: dados,
-            headers: {
-              Accept: "application/json"
-            }
-          }
-        );
-
-        if (resposta.ok) {
-          statusFormulario.textContent =
-            "Mensagem enviada com sucesso! Nossa equipe agradece seu contato.";
-
-          statusFormulario.style.color = "#15803d";
-
-          formulario.reset();
-
-        } else {
-          statusFormulario.textContent =
-            "Não foi possível enviar a mensagem. Tente novamente.";
-
-          statusFormulario.style.color = "#dc2626";
-        }
-
-      } catch (erro) {
-        statusFormulario.textContent =
-          "Erro de conexão. Verifique sua internet e tente novamente.";
-
-        statusFormulario.style.color = "#dc2626";
-
-      } finally {
-        botao.disabled = false;
-
-        botao.textContent = "Enviar mensagem";
-      }
     }
   );
 }
@@ -1068,7 +997,7 @@ pesquisar();
 carregarDeputadosFederais();
 
 console.log(
-  "Voto Consciente 6.4 iniciado com sucesso!"
+  "Voto Consciente 6.3 iniciado com sucesso!"
 );
 
 const cabecalho = document.querySelector("header");
@@ -1076,24 +1005,76 @@ const cabecalho = document.querySelector("header");
 let ultimaPosicaoScroll = window.scrollY;
 
 window.addEventListener("scroll", () => {
-  if (!cabecalho) return;
-
   const posicaoAtual = window.scrollY;
 
   if (posicaoAtual <= 10) {
     cabecalho.classList.remove("header-escondido");
-
   } else if (posicaoAtual > ultimaPosicaoScroll) {
     cabecalho.classList.add("header-escondido");
-
   } else if (posicaoAtual < ultimaPosicaoScroll) {
     cabecalho.classList.remove("header-escondido");
   }
 
   ultimaPosicaoScroll = posicaoAtual;
-
 }, { passive: true });
+(() => {
+  const antigo = document.getElementById("formulario-contato");
 
+  if (!antigo) return;
+
+  const form = antigo.cloneNode(true);
+  antigo.replaceWith(form);
+
+  const status = form.querySelector("#status-formulario");
+  const botao = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async evento => {
+    evento.preventDefault();
+
+    const dados = new FormData(form);
+
+    botao.disabled = true;
+    botao.textContent = "Enviando...";
+    status.textContent = "";
+
+    try {
+      const resposta = await fetch(
+        "https://formspree.io/f/mwlojapq",
+        {
+          method: "POST",
+          body: dados,
+          headers: {
+            Accept: "application/json"
+          }
+        }
+      );
+
+      if (resposta.ok) {
+        status.textContent =
+          "Mensagem enviada com sucesso! Obrigado pelo contato.";
+
+        status.style.color = "#15803d";
+
+        form.reset();
+      } else {
+        status.textContent =
+          "Não foi possível enviar a mensagem. Tente novamente.";
+
+        status.style.color = "#dc2626";
+      }
+
+    } catch (erro) {
+      status.textContent =
+        "Erro de conexão. Tente novamente.";
+
+      status.style.color = "#dc2626";
+
+    } finally {
+      botao.disabled = false;
+      botao.textContent = "Enviar mensagem";
+    }
+  });
+})();
 candidatos.push({
   nome: "Cricielle Aguiar Muniz",
   numero: "13333",
@@ -1115,3 +1096,16 @@ candidatos.push({
 });
 
 pesquisar();
+
+const avisosAcademicos = document.querySelectorAll(".aviso-academico");
+const rodapeSite = document.querySelector("footer");
+
+if (avisosAcademicos.length && rodapeSite) {
+  const aviso = avisosAcademicos[0];
+
+  avisosAcademicos.forEach((elemento, indice) => {
+    if (indice > 0) elemento.remove();
+  });
+
+  rodapeSite.before(aviso);
+}
