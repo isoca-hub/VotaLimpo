@@ -1109,3 +1109,20 @@ if (avisosAcademicos.length && rodapeSite) {
 
   rodapeSite.before(aviso);
 }
+
+(() => {
+  const avisos = document.querySelectorAll(".aviso-academico");
+  const rodape = document.querySelector("footer");
+
+  if (!avisos.length || !rodape) return;
+
+  const aviso = avisos[avisos.length - 1];
+
+  avisos.forEach(elemento => {
+    if (elemento !== aviso) {
+      elemento.remove();
+    }
+  });
+
+  rodape.before(aviso);
+})();
