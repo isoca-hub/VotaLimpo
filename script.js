@@ -1093,3 +1093,25 @@ window.addEventListener("scroll", () => {
   ultimaPosicaoScroll = posicaoAtual;
 
 }, { passive: true });
+
+candidatos.push({
+  nome: "Cricielle Aguiar Muniz",
+  numero: "13333",
+  partido: "PT",
+  cargo: "deputado-estadual",
+  estado: "MA",
+  sqCandidato: "100002545269",
+  foto: github + "13333-cricielle-muniz.jpg",
+  propostas: [
+    "Educação: melhorar a infraestrutura escolar, valorizar os professores e ampliar o acesso à tecnologia nas escolas públicas.",
+    "Arte e cultura: incentivar atividades artísticas e culturais nas escolas públicas.",
+    "Mulheres e família: combater a violência doméstica e promover oportunidades de geração de renda para mães.",
+    "Desenvolvimento regional: defender investimentos em saneamento, saúde e infraestrutura nos municípios maranhenses.",
+    "Juventude: incentivar a qualificação profissional, o esporte e o protagonismo juvenil.",
+    "Transparência: fortalecer a prestação de contas e a participação popular nas decisões públicas."
+  ],
+  fontePropostas: "Site oficial de campanha de Cricielle Muniz",
+  linkPropostas: "https://cricielle.com.br/"
+});
+
+pesquisar();
